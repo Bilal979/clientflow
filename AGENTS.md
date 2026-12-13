@@ -3,8 +3,9 @@
 ## Architecture
 
 - `client/`: React + TypeScript + Vite
-- `server/`: Node.js + Express + TypeScript + Prisma 7 + `@prisma/adapter-mariadb` + MySQL
+- `server/`: Node.js + Express 5 + TypeScript + Prisma 7 + `@prisma/adapter-mariadb` + MySQL
 - Independent package management: `client/` and `server/` each have their own `package.json` and `node_modules/`. Do **not** add a root `package.json`, npm workspaces, or shared `node_modules/`.
+- Express 5 error handling: Do **not** wrap async route handlers in `asyncHandler`; Express 5 natively forwards rejected promises to the centralized error-handling middleware.
 
 ## Commands
 
