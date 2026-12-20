@@ -6,6 +6,9 @@ import { env } from './config/env.js';
 import { validateOrigin } from './middleware/csrf.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/auth.routes.js';
+import organizationRoutes from './routes/organization.routes.js';
+import projectRoutes from './routes/project.routes.js';
+import { projectTaskRoutes, taskRoutes } from './routes/task.routes.js';
 
 export function createApp() {
   const app = express();
@@ -30,6 +33,10 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/organizations', organizationRoutes);
+  app.use('/api/organizations/:organizationId/projects', projectRoutes);
+  app.use('/api/organizations/:organizationId/projects/:projectId/tasks', projectTaskRoutes);
+  app.use('/api/organizations/:organizationId/tasks', taskRoutes);
 
   app.use(errorHandler);
 
